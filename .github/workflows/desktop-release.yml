@@ -54,7 +54,7 @@ jobs:
         env:
           RELEASE_VERSION: ${{ inputs.version }}
         run: |
-          node -e "const fs = require('node:fs'); if (require('./package.json').version !== process.env.RELEASE_VERSION) throw new Error('Source version mismatch'); fs.accessSync('scripts/desktop-release.cjs')"
+          node -e "const fs = require('node:fs'); if (require('./package.json').version !== process.env.RELEASE_VERSION) throw new Error('Source version mismatch'); fs.accessSync('scripts/desktop/desktopRelease.cjs')"
   build:
     needs: prepare
     strategy:
@@ -136,4 +136,4 @@ jobs:
           GMIND_SOURCE_COMMIT: ${{ inputs.source_commit }}
           GMIND_RELEASE_VERSION: ${{ inputs.version }}
           GMIND_RELEASE_NOTES: ${{ inputs.notes }}
-        run: node source/scripts/desktop-release.cjs --upload-only --artifacts-dir ../assets
+        run: node source/scripts/desktop/desktopRelease.cjs --upload-only --artifacts-dir ../assets
